@@ -16,6 +16,11 @@ repositories {
 }
 
 dependencies {
+    implementation("org.hibernate.orm:hibernate-core:6.2.7.Final")
+    implementation("org.xerial:sqlite-jdbc:3.42.0.0")
+    implementation("jakarta.persistence:jakarta.persistence-api:3.1.0")
+    implementation("org.jboss.logging:jboss-logging:3.5.0.Final")
+
     // Use JUnit test framework.
     testImplementation(libs.junit)
 
@@ -27,6 +32,9 @@ javafx {
     version = "21"
     modules = listOf("javafx.controls", "javafx.fxml")
 }
+
+
+
 
 // Apply a specific Java toolchain to ease working on different environments.
 java {

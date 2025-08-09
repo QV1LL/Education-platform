@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.controllers.CourseViewController" spacing="10" alignment="CENTER">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <!-- Відображення назви курсу -->
+    <TextField fx:id="courseTitleField" promptText="Course Title" editable="false" prefWidth="400"/>
+
+    <!-- Список матеріалів курсу -->
+    <ListView fx:id="materialListView" prefHeight="300" prefWidth="480"/>
+
+    <!-- Поля для додавання/редагування матеріалу -->
+    <HBox spacing="10" alignment="TOP_CENTER">
+        <TextField fx:id="materialTitleField" promptText="Material Title" prefWidth="200"/>
+        <TextArea fx:id="materialContentArea"
+          promptText="Material Content"
+          prefRowCount="3"
+          prefWidth="260"
+          wrapText="true"/>
+    </HBox>
+
+    <!-- Кнопки для роботи з матеріалами -->
+    <HBox spacing="10" alignment="TOP_CENTER">
+        <Button text="Add Material" fx:id="addMaterialButton" onAction="#onAddMaterialClicked" prefWidth="120"/>
+        <Button text="Edit Material" fx:id="editMaterialButton" onAction="#onEditMaterialClicked" prefWidth="120" disable="true"/>
+        <Button text="Delete Material" fx:id="deleteMaterialButton" onAction="#onDeleteMaterialClicked" prefWidth="120" disable="true"/>
+        <Button text="Back" fx:id="backButton" onAction="#onBackClicked" prefWidth="80"/>
+    </HBox>
+</VBox>

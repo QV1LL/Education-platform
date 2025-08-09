@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.controllers.MainViewController" spacing="10" alignment="CENTER">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <!-- Main horizontal box combining inputs and buttons -->
+    <HBox spacing="20" alignment="CENTER">
+
+        <!-- Left VBox: input fields -->
+        <VBox spacing="10" alignment="TOP_LEFT">
+            <TextField fx:id="titleField" promptText="Course Title" prefWidth="200"/>
+            <TextField fx:id="descriptionField" promptText="Course Description" prefWidth="200"/>
+        </VBox>
+
+        <!-- Right VBox: vertical buttons -->
+        <VBox spacing="10" alignment="TOP_RIGHT">
+            <HBox spacing="10">
+                <Button text="Add" fx:id="addButton" onAction="#onAddButtonClicked" prefWidth="80"/>
+                <Button text="Delete" fx:id="deleteButton" onAction="#onDeleteButtonClicked" prefWidth="80"/>
+                
+            </HBox>
+            <HBox spacing="10">
+                <Button text="Edit" onAction="#onEditButtonClicked" fx:id="editButton" prefWidth="80"/>
+                <Button text="Open" onAction="#onOpenButtonClicked" fx:id="openButton" prefWidth="80"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- List of courses below -->
+    <ListView fx:id="courseListView" prefHeight="300" prefWidth="480" />
+</VBox>
